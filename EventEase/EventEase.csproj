@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="wwwroot\fest.jpg" />
+    <Content Remove="wwwroot\images (1).jpg" />
+    <Content Remove="wwwroot\London.jpg" />
+    <Content Remove="wwwroot\New York.jpg" />
+    <Content Remove="wwwroot\Paris.jpg" />
+    <Content Remove="wwwroot\Rome.jpg" />
+    <Content Remove="wwwroot\summer-music-festivals-1.jpg" />
+    <Content Remove="wwwroot\switzerland.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\fest.jpg" />
+    <None Include="wwwroot\images (1).jpg" />
+    <None Include="wwwroot\London.jpg" />
+    <None Include="wwwroot\New York.jpg" />
+    <None Include="wwwroot\Paris.jpg" />
+    <None Include="wwwroot\Rome.jpg" />
+    <None Include="wwwroot\summer-music-festivals-1.jpg" />
+    <None Include="wwwroot\switzerland.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.24.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,51 @@
+﻿@model List<EventEase.Models.VenueModel>
+
+@{
+    ViewData["Title"] = "Venues";
+}
+
+
+<div class="venue mb-4">
+    <h1 class="venues" style="font-size:250%">Venues</h1>
+    <p style="font-size:100%">Search your desired venue</p>
+</div>
+
+<form method="get" asp-action="Index" class="mb-3">
+    <input type="text" name="searchTerm" placeholder="Enter venue name..." class="form-control" style="max-width:300px; display:inline-block;" aria-label="Search venue name" />
+    <button type="submit" class="btn btn-info ms-2">Search</button>
+    <a href="@Url.Action("Create", "Venue")" class="btn btn-success ms-2">Create New Venue</a>
+</form>
+
+@if (!Model.Any())
+{
+    <p class="mt-3">No venues found.</p>
+}
+else
+{
+    <div class="VenueResult-box mt-4">
+        @foreach (var venue in Model)
+        {
+            <div class="card p-3 mb-3 border rounded">
+                <h5 class="mb-2">@venue.VenueName</h5>
+                <p class="mb-1"><strong>Location:</strong> @venue.Location</p>
+                <p><strong>Capacity:</strong> @venue.Capacity</p>
+            </div>
+        }
+    </div>
+}
+
+
+<div class="London" >
+
+    <img src="~/London.jpg"  style="width:200px; height:200px; border-radius:10px;" title="London" />
+   
+</div>
+   <div class="Rome">
+       <img src="~/Rome.jpg"  style="width:200px; height:200px; border-radius:10px;" title="Rome" />
+   </div>
+ <div class="Paris">
+	 <img src="~/Paris.jpg"  style="width:200px; height:200px; border-radius:10px;" title="Paris" />
+ </div>
+ <div class="NewYork">
+     <img src="~/New York.jpg"  style="width:200px; height:200px; border-radius:10px;" title="New York" />
+     </div> 

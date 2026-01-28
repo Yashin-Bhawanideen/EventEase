@@ -1,0 +1,37 @@
+﻿
+
+@model List<EventEase.Models.BookingModel>
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<h2>Search for Venue or Event</h2>
+
+@* one can search the venue or event name or id and make a booking*@
+<form method="get" asp-action="Search" asp-controller="Booking">
+    <input type="text" name="term" placeholder="Enter event or venue name..." class="form-control" style="max-width: 400px; display:inline-block;" />
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<hr />
+
+<h3>Your Bookings</h3>
+@* the venue or event id or name is searched where one can book*@
+@if (Model != null && Model.Any())
+{
+    foreach (var booking in Model)
+    {
+        <div class="card p-3 mb-2">
+            <strong>Booking ID:</strong> @booking.Id <br />
+            <strong>Event ID:</strong> @booking.EventId <br />
+            <strong>Venue ID:</strong> @booking.VenueId <br />
+            <strong>Event Name:</strong> @booking.EventName <br />
+            <strong>Venue Name:</strong> @booking.VenueName 
+        </div>
+    }
+}
+else
+{
+    <p>No bookings available.</p>
+}
+

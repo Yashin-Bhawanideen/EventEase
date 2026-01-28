@@ -1,0 +1,41 @@
+﻿@model List<EventEase.Models.EventModel>
+
+@{
+    ViewData["Title"] = "Events";
+}
+
+<div class="event">
+    <h1 class="events" style="font-size:250%">Events</h1>
+    <p style="font-size:100%">Search your desired event</p>
+</div>
+
+<form method="get" asp-action="Index" class="mb-3">
+    <input type="text" name="searchTerm" placeholder="Enter event name..." class="form-control" style="max-width:300px; display:inline-block;" />
+    <button type="submit" class="btn btn-info ms-2">Search</button>
+    <a href="@Url.Action("Create", "Event")" class="btn btn-success ms-2">Create New Event</a>
+</form>
+
+@if (!Model.Any())
+{
+    <p class="mt-3">No event found.</p>
+}
+else
+{
+    <div class="EventResult-box mt-4">
+        @foreach (var events in Model)
+        {
+            <div class="card p-3 mb-3 border rounded">
+                <h5 class="mb-2">@events.EventName</h5>
+                <p class="mb-1"><strong>Event ID:</strong> @events.Id</p>
+                <p class="mb-1"><strong>Date:</strong> @events.Date.ToString("yyyy-MM-dd")</p>
+                <p><strong>Description:</strong> @events.Description</p>
+            </div>
+        }
+    </div>
+}
+<div class="fest" >
+    <img src="~/summer-music-festivals-1.jpg" style="width:350px; height:200px; border-radius:10px;" />
+</div>
+<div class="fest2">
+    <img src="~/fest.jpg" style="width:350px; height:200px; border-radius:10px;" />
+</div>

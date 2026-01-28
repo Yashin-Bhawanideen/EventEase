@@ -1,0 +1,28 @@
+﻿@model EventEase.Models.BookingModel
+@{
+    ViewData["Title"] = "Create Booking";
+}
+
+<h2>Create Booking</h2>
+
+<form asp-action="Create" method="post">
+@* Hidden inputs for Event and Venue info *@
+<input asp-for="EventName" type="hidden" />
+<input asp-for="EventId" type="hidden" />
+<input asp-for="VenueName" type="hidden" />
+<input asp-for="VenueId" type="hidden" />
+
+<div class="form-group">
+    <label asp-for="Date">Booking Date</label>
+    <input asp-for="Date" type="date" class="form-control" required />
+    <span asp-validation-for="Date" class="text-danger"></span>
+</div>
+
+   
+
+    <button type="submit" class="btn btn-success mt-2">Submit Booking</button>
+
+
+</form>
+
+

@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Search Results";
+}
+@* this is where all the functions are done where the search from the nae or id is done *@
+<h2>Search Results for "@ViewBag.SearchTerm"</h2>
+
+@if ((ViewBag.Events as List<EventEase.Models.EventModel>)?.Any() == true)
+{
+    <h3>Matching Events</h3>
+    @foreach (var evt in ViewBag.Events)
+    {
+        <div class="card p-2 mb-2">
+            <strong>Name:</strong> @evt.EventName<br />
+            <strong>Event ID:</strong> @evt.Id<br />
+            <strong>Date:</strong> @evt.Date<br />
+            <strong>Description:</strong> @evt.Description <br />
+            <a href="@Url.Action("Create", "Booking", new { eventName = evt.EventName, eventId = evt.Id })" class="btn btn-sm btn-success mt-1">Book Now</a>
+        </div>
+    }
+}
+
+@if ((ViewBag.Venues as List<EventEase.Models.VenueModel>)?.Any() == true)
+{
+    <h3>Matching Venues</h3>
+    @foreach (var venue in ViewBag.Venues)
+    {
+        <div class="card p-2 mb-2">
+            <strong>Name:</strong> @venue.VenueName<br />
+            <strong>Venue ID:</strong> @venue.Id<br />
+            <strong>Location:</strong> @venue.Location<br />
+            <strong>Capacity:</strong> @venue.Capacity <br />
+            <a href="@Url.Action("Create", "Booking", new { venueName = venue.VenueName, venueId = venue.Id })" class="btn btn-sm btn-success mt-1">Book Venue</a>
+        </div>
+    }
+}
+
+@if (!(ViewBag.Events as List<EventEase.Models.EventModel>)?.Any() == true &&
+     !(ViewBag.Venues as List<EventEase.Models.VenueModel>)?.Any() == true)
+{
+    <p>No results found for your search.</p>
+}

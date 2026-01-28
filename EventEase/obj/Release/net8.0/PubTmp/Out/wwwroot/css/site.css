@@ -1,0 +1,145 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+.image1 {
+   
+    position: absolute;
+    right: 50px;
+    top: 100px;
+}
+.image2 {
+    position: absolute;
+    right: 360px;
+    top: 220px;
+}
+.welcome {
+    position: fixed;
+    top: 60px;
+   
+    width: 100%;
+    padding: 20px;
+    
+}
+.buttons {
+    position: fixed;
+    top: 190px;
+    left: 100px;
+    width: 150%;
+    padding: 20px;
+}
+.instructions{
+    position: absolute;
+    top: 500px;
+    left: 100px;
+}
+
+.London {
+   
+    position: absolute;
+    right: 80px;
+    top: 90px;
+   
+}
+.Rome {
+    position: absolute;
+    top: 90px;
+    right: 330px;
+}
+.Paris {
+    position: absolute;
+    top: 330px;
+    right: 330px;
+}
+.NewYork {
+    position: absolute;
+    top: 330px;
+    right: 80px;
+}
+
+/*the result box if the user clicks on search button*/
+.VenueResults {
+    margin-top: 20px;
+}
+
+.VenueResult-box {
+    position: absolute;
+    top: 200px; /* Adjust as needed */
+    left: 420px;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9); /* translucent white */
+    padding: 20px;
+    border-radius: 10px;
+    z-index: 999;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+/*the result box if the user clicks on search button for events*/
+.EventResults {
+    margin-top: 20px;
+}
+.EventResult-box {
+    position: absolute;
+    top: 200px; /* Adjust as needed */
+    left: 420px;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9); /* translucent white */
+    padding: 20px;
+    border-radius: 10px;
+    z-index: 999;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.BookingResults {
+    margin-top: 20px;
+}
+
+.BookingResult-box {
+    position: absolute;
+    top: 200px; /* Adjust as needed */
+    left: 420px;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9); /* translucent white */
+    padding: 20px;
+    border-radius: 10px;
+    z-index: 999;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.fest {
+    position: absolute;
+    right: 180px;
+    top: 130px;
+    
+}
+.fest2 {
+    position: absolute;
+    right: 180px;
+    top: 350px;
+}
+.containerUpload {
+    position: absolute;
+    left: 130px;
+    top: 400px;
+}
